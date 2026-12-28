@@ -12,11 +12,20 @@ jobs:
   check:
     # A private copy runs once, on Linux: GitHub counts Mac and Windows minutes at a higher rate.
     # The public starter also runs on Python 3.9, the oldest version the README promises.
+    # GitHub has no Python 3.9 for Ubuntu 26.04 (its "latest"), so that run uses 24.04.
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event.repository.private && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest", "windows-latest"]') }}
-        python: ${{ fromJSON(github.event.repository.private && '["3.12"]' || '["3.9", "3.12"]') }}
+        include: ${{ fromJSON(github.event.repository.private && '[
+          {"os":"ubuntu-latest","python":"3.12"}
+          ]' || '[
+          {"os":"ubuntu-latest","python":"3.12"},
+          {"os":"macos-latest","python":"3.12"},
+          {"os":"windows-latest","python":"3.12"},
+          {"os":"ubuntu-24.04","python":"3.9"},
+          {"os":"macos-latest","python":"3.9"},
+          {"os":"windows-latest","python":"3.9"}
+          ]') }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
