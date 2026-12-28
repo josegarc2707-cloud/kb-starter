@@ -1,0 +1,68 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(sh scripts/run.sh status)",
+      "Bash(sh scripts/run.sh status --month)",
+      "Bash(sh scripts/run.sh check)",
+      "Bash(sh scripts/run.sh build)",
+      "Bash(sh scripts/run.sh doctor)",
+      "Bash(sh scripts/run.sh doctor --fix)",
+      "Bash(sh scripts/run.sh test)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git show *)",
+      "Bash(git fetch origin)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git pull --rebase origin main)",
+      "Bash(git push origin HEAD:main)",
+      "Bash(git push -u origin HEAD:claude/*)"
+    ],
+    "deny": [
+      "Read(data/private/**)",
+      "Edit(data/private/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/run.sh\" session_start",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/run.sh\" guard",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/run.sh\" stop_check",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

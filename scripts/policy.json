@@ -1,0 +1,9 @@
+{
+  "owner": "",
+  "protected_folders": ["data/private"],
+  "protected_paths": [],
+  "max_growing_projects": 3,
+  "quiet_after_days": 10,
+  "review_every_days": 7,
+  "allow_public_origin": false
+}

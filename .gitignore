@@ -1,0 +1,19 @@
+# The owner's alone: never uploaded, never opened by Claude (scripts/policy.json)
+data/private/*
+!data/private/.gitkeep
+
+# Passwords and keys
+.env
+.env.*
+
+# This computer only
+.claude/state/
+.claude/settings.local.json
+.claude/worktrees/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.obsidian/

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Git runs this before every push. The rules are in scripts/gate.py.
+root=$(git rev-parse --show-toplevel) || exit 1
+exec sh "$root/scripts/run.sh" gate "$@"
