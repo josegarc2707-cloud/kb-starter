@@ -2,7 +2,7 @@
 
 A blank knowledge base that Claude Code runs with you. It is built for one job: **keeping your projects and goals clear for months**, so that any new conversation knows what you are doing, why, and what comes next.
 
-It starts empty. The first time you open it, Claude looks through the knowledge base you already have, proposes what is worth bringing over, interviews you about how you work, and adjusts itself to the answers.
+It starts without any notes, only four short working lessons in `core/lessons/`. The first time you open it, Claude looks through the knowledge base you already have, proposes what is worth bringing over, interviews you about how you work, and adjusts itself to the answers.
 
 ---
 

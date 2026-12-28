@@ -14,6 +14,10 @@ Read the row, then open only the file you need.
 
 | File | What it says |
 |---|---|
+| [lessons/a-producer-without-a-consumer-becomes-a-backlog.md](core/lessons/a-producer-without-a-consumer-becomes-a-backlog.md) | Do not set up anything that keeps making output until someone or something reads it on a schedule, because unread output piles up and hides what mattered. |
+| [lessons/measure-before-believing-a-tool-helps.md](core/lessons/measure-before-believing-a-tool-helps.md) | Try a new tool, check or automation on real material and count what it gets right before relying on it, because a sensible idea can still produce mostly noise. |
+| [lessons/recorded-done-is-not-verified-done.md](core/lessons/recorded-done-is-not-verified-done.md) | A note that says something is finished is evidence about the note, so check the thing itself before closing it or building on it. |
+| [lessons/verify-by-running-not-by-reading.md](core/lessons/verify-by-running-not-by-reading.md) | Confirm that a setting, rule or script works by running it and looking at the result, because one that reads as correct can silently do nothing. |
 
 ## Decisions, newest first (`decisions/log.md`)
 
